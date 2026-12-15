@@ -2,7 +2,8 @@ type: object
 description: >
   JSON payload of the terminal `event: failed` frame of an SSE progress
   stream. `error` uses the same `ErrorResponse` shape clients already handle
-  for `400` / `500` responses; the operation's success result is absent.
+  for `400` / `500` responses. The operation's success result MUST NOT be
+  present: neither `feedback` (`/evaluate`) nor `output` (`/chat`).
   `steps` replays every progress step emitted before the failure.
 allOf:
   - $ref: "./SseTerminalSteps.yml"
@@ -12,3 +13,6 @@ allOf:
     properties:
       error:
         $ref: "./ErrorResponse.yml"
+properties:
+  feedback: false
+  output: false
