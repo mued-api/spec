@@ -285,7 +285,7 @@ post:
           examples:
             completedStream:
               summary: Progress events, a keep-alive comment, then the terminal `completed` event
-              serializedValue: |
+              serializedValue: |+
                 event: preparing
                 data: {"stage":"preparing","message":"Preparing worker","timestamp":"2025-12-10T11:15:00Z"}
 
@@ -299,7 +299,7 @@ post:
 
             failedStream:
               summary: A progress event, then the terminal `failed` event (HTTP status is still 200)
-              serializedValue: |
+              serializedValue: |+
                 event: preparing
                 data: {"stage":"preparing","message":"Preparing worker","timestamp":"2025-12-10T11:15:00Z"}
 
