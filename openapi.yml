@@ -11,7 +11,9 @@ info:
     Currently defined endpoints:<br>
     - **Evaluate Task**: automatic feedback and grading for student submissions. <br>
     - **Chat**: conversational interactions around tasks, submissions, or general
-      learning questions.
+      learning questions. <br>
+    - **Analyze**: analysis of learner data at any scope, from one learner to a
+      whole cohort, such as grouping learners by progress.
 
 tags:
   - name: evaluate
