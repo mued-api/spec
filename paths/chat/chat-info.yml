@@ -35,6 +35,10 @@ get:
                   supportsChat: true
                   supportsUserPreferences: true
                   supportsStreaming: true
+                  supportedProgressStages:
+                    - "preparing"
+                    - "starting"
+                    - "thinking"
                   supportsDataPolicy: "NOT_SUPPORTED"
                   supportedLanguages:
                     - "en"
