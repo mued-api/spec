@@ -1,0 +1,24 @@
+description: Internal server error.
+headers:
+  X-Request-Id:
+    description: Request id for tracing this request across services.
+    schema:
+      type: string
+  X-Api-Version:
+    description: The API version that was used to serve this response.
+    schema:
+      type: string
+content:
+  application/json:
+    schema:
+      $ref: "../../shared/schemas/ErrorResponse.yml"
+    examples:
+      internalError:
+        summary: Example internal error
+        value:
+          title: "Internal server error"
+          message: "Unexpected failure while running the analysis."
+          code: "INTERNAL_ERROR"
+          trace: null
+          details:
+            subsystem: "analysis-engine"

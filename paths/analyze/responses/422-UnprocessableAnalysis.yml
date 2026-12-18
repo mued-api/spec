@@ -1,0 +1,40 @@
+description: >
+  The request is valid, but the service cannot carry out the analysis (e.g. the
+  grouping constraints cannot be met for the number of learners, the analysis
+  type is not supported, or feature values fall outside the range the service
+  accepts).
+headers:
+  X-Request-Id:
+    description: Request id for tracing this request across services.
+    schema:
+      type: string
+  X-Api-Version:
+    description: The API version that was used to serve this response.
+    schema:
+      type: string
+content:
+  application/json:
+    schema:
+      $ref: "../../shared/schemas/ErrorResponse.yml"
+    examples:
+      infeasibleConstraints:
+        summary: Example grouping constraints that cannot be met
+        value:
+          title: "Unprocessable analysis"
+          message: "No grouping of 7 learners has every group size between 4 and 5."
+          code: "INFEASIBLE_CONSTRAINTS"
+          trace: null
+          details:
+            learnerCount: 7
+            minGroupSize: 4
+            maxGroupSize: 5
+      unsupportedAnalysisType:
+        summary: Example unsupported analysis type
+        value:
+          title: "Unprocessable analysis"
+          message: "This service does not support analysisType 'other:engagement_clusters'."
+          code: "UNSUPPORTED_ANALYSIS_TYPE"
+          trace: null
+          details:
+            supportedAnalysisTypes:
+              - "grouping"

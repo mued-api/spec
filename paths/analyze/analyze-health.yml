@@ -1,0 +1,40 @@
+get:
+  summary: Health of the analyze service
+  operationId: getAnalyzeHealth
+  description: >
+    Returns health information of the analyze service.
+  tags:
+    - analyze
+  parameters:
+    - $ref: "../shared/parameters/X-Request-Id.yml"
+    - $ref: "../shared/parameters/X-Api-Version.yml"
+  responses:
+    "200":
+      description: Analyze service is reachable and reporting healthy.
+      headers:
+        X-Request-Id:
+          description: Request id for tracing this request across services.
+          schema:
+            type: string
+        X-Api-Version:
+          description: The API version that was used to serve this response.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: "./schemas/AnalyzeHealthResponse.yml"
+          examples:
+            exampleHealth:
+              summary: Example healthy service
+              value:
+                status: "OK"
+                message: "Service healthy"
+                version: "1.0.0"
+    "406":
+      $ref: "./responses/406-VersionNotSupported.yml"
+    "501":
+      description: The server does not implement the health endpoint for analyze.
+      $ref: "./responses/501-NotImplemented.yml"
+    "503":
+      $ref: "./responses/503-ServiceUnavailable.yml"

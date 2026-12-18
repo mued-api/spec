@@ -1,0 +1,17 @@
+type: object
+description: Health status of the analyze service.
+required:
+  - status
+properties:
+  status:
+    $ref: "../../shared/enums/HealthStatus.yml"
+  message:
+    type:
+      - string
+      - "null"
+    description: Optional human-readable status message.
+  version:
+    type:
+      - string
+      - "null"
+    description: Optional version of the analyze service implementation.

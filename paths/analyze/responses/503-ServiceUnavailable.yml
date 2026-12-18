@@ -1,0 +1,24 @@
+description: Service is currently unavailable or unhealthy.
+headers:
+  X-Request-Id:
+    description: Request id for tracing this request across services.
+    schema:
+      type: string
+  X-Api-Version:
+    description: The API version that was used to serve this response.
+    schema:
+      type: string
+content:
+  application/json:
+    schema:
+      $ref: "../../shared/schemas/ErrorResponse.yml"
+    examples:
+      serviceUnavailable:
+        summary: Example unavailable error
+        value:
+          title: "Service unavailable"
+          message: "Analyze service is currently unavailable."
+          code: "SERVICE_UNAVAILABLE"
+          trace: null
+          details:
+            reason: "Analysis worker pool is not reachable"
