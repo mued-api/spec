@@ -45,7 +45,7 @@ get:
                   supportedLanguages:
                     - "en"
                     - "de"
-                  supportedVersions:
+                  supportedAPIVersions:
                     - "0.1.0"
     "406":
       $ref: "./responses/406-VersionNotSupported.yml"
