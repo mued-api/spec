@@ -102,11 +102,17 @@ post:
                 - criterionId: "crit-1"
                   name: "Correctness"
                   context: "The explanation of polymorphism is conceptually correct."
-                  maxPoints: 10
+                  gradeConfig:
+                    min: 0
+                    max: 10
+                    value: 0
                 - criterionId: "crit-2"
                   name: "Clarity"
                   context: "The explanation is clear, well-structured, and easy to understand."
-                  maxPoints: 5
+                  gradeConfig:
+                    min: 0
+                    max: 5
+                    value: 0
               preSubmissionFeedback:
                 enabled: false
               configuration:
@@ -356,7 +362,10 @@ post:
                     criterionId: "crit-1"
                     name: "Correctness"
                     context: "The solution produces correct results for the specified problem."
-                    maxPoints: 10
+                    gradeConfig:
+                      min: 0
+                      max: 10
+                      value: 0
                   target:
                     format: "text:plain"
                     locator:
