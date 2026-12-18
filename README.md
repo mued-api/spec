@@ -8,6 +8,7 @@ This repository is intentionally **spec-only**. It defines an **OpenAPI 3.1** co
 
 - `openapi.yml` — the main entry point (OpenAPI 3.1)
 - `paths/` — endpoint definitions (multi-file structure)
+- `LICENSE` — Apache License 2.0
 
 ## What the spec covers
 
@@ -61,3 +62,7 @@ For local viewing, open `openapi.yml` in any OpenAPI-capable tool (e.g., Swagger
 ## Contributing
 
 Contributor workflow guidance for issues, branching, reviews, and merging lives in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+The µEd API specification is licensed under the [Apache License 2.0](LICENSE).

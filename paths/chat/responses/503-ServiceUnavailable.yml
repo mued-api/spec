@@ -28,11 +28,13 @@ content:
           title: "Service unhealthy"
           message: "LLM provider connection failed"
           code: "SERVICE_UNHEALTHY"
-          version: "1.0.0"
-          capabilities:
-            supportsChat: false
-            supportsUserPreferences: false
-            supportsStreaming: false
-            supportsDataPolicy: "NOT_SUPPORTED"
-            supportedLanguages: []
-            supportedModels: []
+          trace: null
+          details:
+            version: "1.0.0"
+            capabilities:
+              supportsChat: false
+              supportsUserPreferences: false
+              supportsStreaming: false
+              supportsDataPolicy: "NOT_SUPPORTED"
+              supportedLanguages: []
+              supportedModels: []
