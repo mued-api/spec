@@ -26,14 +26,17 @@ content:
         summary: Example degraded / unavailable service
         value:
           title: "Service unhealthy"
-          status: "UNAVAILABLE"
           message: "Database connection failed"
-          version: "1.0.0"
-          capabilities:
-            supportsEvaluate: false
-            supportsPreSubmissionFeedback: false
-            supportsFormativeFeedback: false
-            supportsSummativeFeedback: false
-            supportsDataPolicy: "NOT_SUPPORTED"
-            supportedArtefactProfiles: []
-            supportedLanguages: []
+          code: "SERVICE_UNHEALTHY"
+          trace: null
+          details:
+            status: "UNAVAILABLE"
+            version: "1.0.0"
+            capabilities:
+              supportsEvaluate: false
+              supportsPreSubmissionFeedback: false
+              supportsFormativeFeedback: false
+              supportsSummativeFeedback: false
+              supportsDataPolicy: "NOT_SUPPORTED"
+              supportedArtefactProfiles: []
+              supportedLanguages: []
