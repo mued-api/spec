@@ -1,0 +1,6 @@
+type: string
+description: >
+  How learners are combined into groups.
+  HOMOGENEOUS places learners with similar feature values in the same group.
+  HETEROGENEOUS mixes learners with different feature values in each group.
+enum: [HOMOGENEOUS, HETEROGENEOUS]

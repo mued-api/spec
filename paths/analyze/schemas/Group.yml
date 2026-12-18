@@ -1,0 +1,43 @@
+type: object
+description: Summary of one group produced by a grouping analysis.
+required:
+  - groupId
+  - index
+  - size
+properties:
+  groupId:
+    type: string
+    description: Service-generated identifier of the group, unique within the response.
+  index:
+    type: integer
+    minimum: 1
+    description: >
+      1-based position of the group in the result. The ordering is
+      service-defined (e.g. ascending mean feature value) and should be
+      documented by the service.
+  label:
+    type:
+      - string
+      - "null"
+    description: Optional human-readable label for the group.
+  size:
+    type: integer
+    minimum: 0
+    description: Number of learners assigned to the group.
+  profile:
+    type:
+      - object
+      - "null"
+    description: >
+      Optional representative value per feature for the group (e.g. the mean
+      or centroid), keyed by featureId. A null value means the group has no
+      data for that feature.
+    additionalProperties:
+      type:
+        - number
+        - "null"
+  vendorExtensions:
+    description: >
+      Optional vendor/platform-specific group data namespaced under
+      x-<platform-slug> keys. See VendorExtensions.yml for details.
+    $ref: "../../shared/schemas/VendorExtensions.yml"

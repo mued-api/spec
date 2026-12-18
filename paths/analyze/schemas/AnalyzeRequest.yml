@@ -1,0 +1,99 @@
+type: object
+description: >
+  Input for the analyze service: an analysis type, the feature definitions, one
+  feature vector per learner, and optional parameters, configuration and
+  callback URL. When analysisType is "grouping", parameters (if given) must
+  conform to GroupingParameters.
+required:
+  - analysisType
+  - features
+  - learners
+properties:
+  analysisType:
+    $ref: "./AnalysisType.yml"
+  features:
+    type: array
+    minItems: 1
+    description: >
+      Ordered list of the features in each learner's values array. featureId
+      values must be unique.
+    items:
+      $ref: "./FeatureDefinition.yml"
+  learners:
+    type: array
+    minItems: 1
+    description: >
+      One record per learner. A single learner is allowed. userId values must
+      be unique.
+    items:
+      $ref: "./LearnerRecord.yml"
+  asOf:
+    type:
+      - string
+      - "null"
+    format: date-time
+    description: Optional timestamp at which the feature data was captured.
+  parameters:
+    type:
+      - object
+      - "null"
+    additionalProperties: true
+    description: >
+      Optional analysis-specific parameters. For analysisType "grouping", see
+      GroupingParameters. For "other:<custom>" types, the shape is
+      service-defined. If omitted, the service uses its defaults.
+  callbackUrl:
+    type:
+      - string
+      - "null"
+    format: uri
+    description: >
+      Optional HTTPS callback URL for asynchronous processing. If provided,
+      the service may return 202 Accepted immediately and deliver the analysis
+      result to this URL once processing is complete.
+  configuration:
+    description: >
+      Optional key-value configuration dictionary for provider-specific or
+      experimental parameters. Not standardized.
+    type:
+      - object
+      - "null"
+    additionalProperties: true
+    properties:
+      llm:
+        description: Optional LLM configuration used for this request.
+        type:
+          - object
+          - "null"
+        allOf:
+          - $ref: "../../shared/schemas/LLMConfiguration.yml"
+      dataPolicy:
+        description: Optional data policy governing how this request's data may be processed and retained.
+        type:
+          - object
+          - "null"
+        allOf:
+          - $ref: "../../shared/schemas/DataPolicy.yml"
+      executionPolicy:
+        description: Optional execution constraints for this request.
+        type:
+          - object
+          - "null"
+        allOf:
+          - $ref: "../../shared/schemas/ExecutionPolicy.yml"
+      vendorExtensions:
+        description: >
+          Optional vendor/platform-specific configuration namespaced under
+          x-<platform-slug> keys. See VendorExtensions.yml for details.
+        $ref: "../../shared/schemas/VendorExtensions.yml"
+if:
+  required:
+    - analysisType
+  properties:
+    analysisType:
+      const: grouping
+then:
+  additionalProperties: true
+  properties:
+    parameters:
+      $ref: "./GroupingParameters.yml"

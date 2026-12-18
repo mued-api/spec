@@ -1,0 +1,20 @@
+type: object
+description: >
+  Result for analysisType "grouping". The result does not assume a particular
+  algorithm; algorithm diagnostics belong in AnalyzeResponse.metadata.
+required:
+  - groups
+  - assignments
+properties:
+  groups:
+    type: array
+    description: The groups created, ordered by Group.index.
+    items:
+      $ref: "./Group.yml"
+  assignments:
+    type: array
+    description: >
+      Exactly one assignment per learner in the request, in the same order as
+      AnalyzeRequest.learners.
+    items:
+      $ref: "./GroupAssignment.yml"

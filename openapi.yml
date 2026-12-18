@@ -18,6 +18,8 @@ tags:
     description: Endpoints for evaluating student submissions and generating feedback.
   - name: chat
     description: Conversational endpoints for educational dialogue.
+  - name: analyze
+    description: Endpoints for analyzing learner data at any scope, from one learner to a whole cohort, such as grouping learners.
 
 paths:
   /evaluate:
@@ -32,3 +34,5 @@ paths:
     $ref: "./paths/chat/chat-info.yml"
   /chat/health:
     $ref: "./paths/chat/chat-health.yml"
+  /analyze:
+    $ref: "./paths/analyze/analyze.yml"

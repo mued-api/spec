@@ -1,0 +1,37 @@
+type: object
+description: >
+  Defines one numeric feature (one column) of the learner feature vectors, e.g.
+  a learner's completion rate across a group of tasks. The position of a FeatureDefinition in
+  AnalyzeRequest.features gives the position of its value in every
+  LearnerRecord.values array.
+required:
+  - featureId
+properties:
+  featureId:
+    type: string
+    description: Identifier of the feature, unique within the request.
+  name:
+    type:
+      - string
+      - "null"
+    description: Optional human-readable name of the feature.
+  description:
+    type:
+      - string
+      - "null"
+    description: Optional description of what the feature measures.
+  minimum:
+    type:
+      - number
+      - "null"
+    description: Optional lowest value the feature can take (e.g. 0 for a completion rate).
+  maximum:
+    type:
+      - number
+      - "null"
+    description: Optional highest value the feature can take (e.g. 1 for a completion rate).
+  taskId:
+    type:
+      - string
+      - "null"
+    description: Optional identifier of the task, or group of tasks, this feature was derived from.
