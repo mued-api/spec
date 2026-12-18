@@ -1,0 +1,19 @@
+type: object
+description: Information and capabilities of the analyze service.
+required:
+  - capabilities
+properties:
+  version:
+    type:
+      - string
+      - "null"
+    description: Optional version of the analyze service implementation.
+  requirements:
+    type:
+      - object
+      - "null"
+    description: Optional requirements clients must satisfy to use this service.
+    allOf:
+      - $ref: "./AnalyzeRequirements.yml"
+  capabilities:
+    $ref: "./AnalyzeCapabilities.yml"

@@ -36,3 +36,7 @@ paths:
     $ref: "./paths/chat/chat-health.yml"
   /analyze:
     $ref: "./paths/analyze/analyze.yml"
+  /analyze/info:
+    $ref: "./paths/analyze/analyze-info.yml"
+  /analyze/health:
+    $ref: "./paths/analyze/analyze-health.yml"
