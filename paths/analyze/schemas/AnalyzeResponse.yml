@@ -1,0 +1,53 @@
+type: object
+description: >
+  Result of an analysis over learner data. When analysisType is "grouping", result conforms
+  to GroupingResult.
+required:
+  - analysisType
+  - result
+properties:
+  analysisType:
+    $ref: "./AnalysisType.yml"
+  generatedAt:
+    type:
+      - string
+      - "null"
+    format: date-time
+    description: Optional timestamp at which the result was generated.
+  asOf:
+    type:
+      - string
+      - "null"
+    format: date-time
+    description: Optional echo of AnalyzeRequest.asOf.
+  result:
+    type: object
+    additionalProperties: true
+    description: >
+      The analysis result. For analysisType "grouping", see GroupingResult.
+      For "other:<custom>" types, the shape is service-defined.
+  metadata:
+    type:
+      - object
+      - "null"
+    description: >
+      Optional metadata about how the result was produced, such as algorithm
+      diagnostics (e.g. convergence, iteration count, objective value).
+    additionalProperties: true
+    properties:
+      vendorExtensions:
+        description: >
+          Optional vendor/platform-specific response data namespaced under
+          x-<platform-slug> keys. See VendorExtensions.yml for details.
+        $ref: "../../shared/schemas/VendorExtensions.yml"
+if:
+  required:
+    - analysisType
+  properties:
+    analysisType:
+      const: grouping
+then:
+  additionalProperties: true
+  properties:
+    result:
+      $ref: "./GroupingResult.yml"

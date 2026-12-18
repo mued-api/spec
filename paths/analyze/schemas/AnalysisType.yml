@@ -1,0 +1,11 @@
+type: string
+pattern: "^(grouping|other:[a-z0-9_]+)$"
+description: >
+  The kind of analysis requested. The spec defines typed parameters and
+  results for:
+  - grouping: partition learners into groups (see GroupingParameters and GroupingResult).
+  Services may offer their own analyses as "other:<custom>"; their parameters and
+  results are service-defined and should be documented by the service.
+examples:
+  - "grouping"
+  - "other:engagement_clusters"

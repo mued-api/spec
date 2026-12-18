@@ -1,0 +1,29 @@
+type: object
+description: >
+  The feature vector of one learner. Raw submissions are not sent; the client
+  derives the features defined in AnalyzeRequest.features.
+required:
+  - userId
+  - values
+properties:
+  userId:
+    type: string
+    description: >
+      Identifier of the learner, unique within the request. A pseudonymous
+      identifier is recommended.
+  values:
+    type: array
+    description: >
+      One value per feature, in the same order as AnalyzeRequest.features, so
+      the array length must equal the number of features. A null value marks a
+      missing value (e.g. no data yet for that feature). How missing values are
+      handled is service-defined and should be documented by the service.
+    items:
+      type:
+        - number
+        - "null"
+  vendorExtensions:
+    description: >
+      Optional vendor/platform-specific learner data namespaced under
+      x-<platform-slug> keys. See VendorExtensions.yml for details.
+    $ref: "../../shared/schemas/VendorExtensions.yml"

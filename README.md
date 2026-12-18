@@ -15,6 +15,7 @@ At a high level, the API specifies endpoints for:
 
 - generating feedback for student submissions
 - educational chat interactions
+- analyzing learner data, such as grouping learners by their progress
 
 All request/response shapes, validation rules, and examples live in the spec files.
 

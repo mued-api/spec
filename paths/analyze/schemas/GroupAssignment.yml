@@ -1,0 +1,24 @@
+type: object
+description: The group a learner was assigned to.
+required:
+  - userId
+  - groupId
+properties:
+  userId:
+    type: string
+    description: Identifier of the learner, as given in the request.
+  groupId:
+    type: string
+    description: Identifier of the group the learner was assigned to (Group.groupId).
+  distance:
+    type:
+      - number
+      - "null"
+    description: >
+      Optional service-defined distance between the learner and the group
+      profile; smaller means closer. Services should document the metric used.
+  vendorExtensions:
+    description: >
+      Optional vendor/platform-specific assignment data namespaced under
+      x-<platform-slug> keys. See VendorExtensions.yml for details.
+    $ref: "../../shared/schemas/VendorExtensions.yml"

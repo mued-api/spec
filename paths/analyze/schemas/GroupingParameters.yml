@@ -1,0 +1,41 @@
+type: object
+description: >
+  Parameters for analysisType "grouping". They describe the groups wanted, not
+  the algorithm used to form them. Any combination of the fields may be given,
+  and the service must satisfy every constraint it is given:
+  - If groupCount is omitted, the service chooses the number of groups within the
+    group-size bounds.
+  - If only groupCount is given, group sizes should differ by at most one.
+  - If no field is given, the service uses its own defaults.
+  If the constraints cannot be met for the number of learners, the service
+  returns 422.
+additionalProperties: true
+properties:
+  groupCount:
+    type:
+      - integer
+      - "null"
+    minimum: 1
+    description: Optional fixed number of groups to create.
+  minGroupSize:
+    type:
+      - integer
+      - "null"
+    minimum: 1
+    description: Optional minimum number of learners in each group.
+  maxGroupSize:
+    type:
+      - integer
+      - "null"
+    minimum: 1
+    description: Optional maximum number of learners in each group.
+  strategy:
+    description: Optional grouping strategy. If omitted or null, the service default applies.
+    oneOf:
+      - $ref: "./GroupingStrategy.yml"
+      - type: "null"
+  vendorExtensions:
+    description: >
+      Optional vendor/platform-specific grouping parameters namespaced under
+      x-<platform-slug> keys. See VendorExtensions.yml for details.
+    $ref: "../../shared/schemas/VendorExtensions.yml"

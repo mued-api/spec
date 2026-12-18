@@ -6,9 +6,11 @@ a reusable extension point defined once in
 `paths/shared/schemas/VendorExtensions.yml` and referenced from:
 
 - **Requests:** `ChatRequest.context`, `ChatRequest.configuration`,
-  `EvaluateRequest.configuration`, and `User`.
-- **Responses:** each `Feedback` item returned by `/evaluate`, and
-  `ChatResponse.metadata`.
+  `EvaluateRequest.configuration`, `AnalyzeRequest.configuration`,
+  `GroupingParameters`, each `LearnerRecord` sent to `/analyze`, and `User`.
+- **Responses:** each `Feedback` item returned by `/evaluate`,
+  `ChatResponse.metadata`, `AnalyzeResponse.metadata`, and each `Group` and
+  `GroupAssignment` in a grouping result.
 
 ## How it works
 

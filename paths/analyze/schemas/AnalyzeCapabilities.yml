@@ -1,0 +1,59 @@
+type: object
+description: Capabilities of the analyze service.
+required:
+  - supportsAnalyze
+  - supportsDataPolicy
+additionalProperties: true
+properties:
+  supportsAnalyze:
+    type: boolean
+    description: Indicates whether the /analyze endpoint is implemented and usable.
+  supportsDataPolicy:
+    $ref: "../../shared/enums/DataPolicySupport.yml"
+  supportedAnalysisTypes:
+    type:
+      - array
+      - "null"
+    description: >
+      Optional list of supported analysis types (see AnalysisType), e.g.
+      ["grouping", "other:engagement_clusters"].
+    items:
+      $ref: "./AnalysisType.yml"
+  supportedGroupingStrategies:
+    type:
+      - array
+      - "null"
+    description: >
+      Optional list of grouping strategies the service supports when
+      analysisType is "grouping". The first entry is the service default.
+    items:
+      $ref: "./GroupingStrategy.yml"
+  supportsMissingValues:
+    type:
+      - boolean
+      - "null"
+    description: >
+      Optional flag indicating whether the service accepts null (missing)
+      values in LearnerRecord.values. Services that accept them should document
+      how they are handled.
+  maxLearners:
+    type:
+      - integer
+      - "null"
+    minimum: 1
+    description: Optional maximum number of learners the service accepts in one request.
+  maxFeatures:
+    type:
+      - integer
+      - "null"
+    minimum: 1
+    description: Optional maximum number of features the service accepts in one request.
+  supportedAPIVersions:
+    type:
+      - array
+      - "null"
+    description: >
+      Optional list of µEd API versions supported by this service implementation
+      (e.g., ["0.1.0"]). Clients can use this to select a compatible X-Api-Version.
+    items:
+      type: string

@@ -1,0 +1,153 @@
+post:
+  summary: Run an analysis over learner data
+  operationId: analyzeLearners
+  description: >
+    Runs an analysis over learner data at any scope, from a single learner to
+    a class, cohort or institution: the service takes one feature vector per
+    learner and returns a structured result. The request names
+    the analysis type. The spec defines typed parameters and results for
+    "grouping" (partitioning learners into groups); services may offer their
+    own analyses as "other:<custom>". The request can optionally include
+    analysis parameters, configuration, and a callback URL for asynchronous
+    result delivery.
+  tags:
+    - analyze
+  parameters:
+    - $ref: "../shared/parameters/Authorization.yml"
+    - $ref: "../shared/parameters/X-Request-Id.yml"
+    - $ref: "../shared/parameters/X-Api-Version.yml"
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "./schemas/AnalyzeRequest.yml"
+        examples:
+          groupingFixedCount:
+            summary: Grouping into a fixed number of groups
+            value:
+              analysisType: "grouping"
+              asOf: "2026-08-17T10:00:00Z"
+              features:
+                - { featureId: "worksheet-01", name: "Worksheet 1 completion rate", minimum: 0, maximum: 1 }
+                - { featureId: "worksheet-02", name: "Worksheet 2 completion rate", minimum: 0, maximum: 1 }
+                - { featureId: "worksheet-03", name: "Worksheet 3 completion rate", minimum: 0, maximum: 1 }
+                - { featureId: "worksheet-04", name: "Worksheet 4 completion rate", minimum: 0, maximum: 1 }
+              learners:
+                - { userId: "learner-a", values: [0.0, 0.0, 0.0, 0.0] }
+                - { userId: "learner-b", values: [0.1, 0.0, 0.0, 0.0] }
+                - { userId: "learner-c", values: [0.3, 0.2, 0.0, 0.0] }
+                - { userId: "learner-d", values: [0.8, 0.6, 0.3, 0.0] }
+                - { userId: "learner-e", values: [1.0, 0.9, 0.7, 0.3] }
+                - { userId: "learner-f", values: [1.0, 1.0, 0.9, 0.6] }
+              parameters:
+                groupCount: 2
+                strategy: "HOMOGENEOUS"
+
+          groupingSizeConstraints:
+            summary: Grouping within group-size bounds, with a missing value
+            value:
+              analysisType: "grouping"
+              features:
+                - { featureId: "worksheet-01", minimum: 0, maximum: 1 }
+                - { featureId: "worksheet-02", minimum: 0, maximum: 1 }
+              learners:
+                - { userId: "learner-a", values: [0.0, 0.1] }
+                - { userId: "learner-b", values: [0.2, null] }
+                - { userId: "learner-c", values: [0.9, 0.7] }
+                - { userId: "learner-d", values: [1.0, 0.9] }
+                - { userId: "learner-e", values: [0.5, 0.4] }
+                - { userId: "learner-f", values: [0.6, 0.6] }
+              parameters:
+                minGroupSize: 2
+                maxGroupSize: 3
+              configuration:
+                dataPolicy:
+                  dataCategory:
+                    classification: "PSEUDONYMOUS"
+
+          asyncCallbackExample:
+            summary: Asynchronous processing via callback URL
+            value:
+              analysisType: "grouping"
+              features:
+                - { featureId: "worksheet-01" }
+                - { featureId: "worksheet-02" }
+              learners:
+                - { userId: "learner-a", values: [0.0, 0.1] }
+                - { userId: "learner-b", values: [0.9, 0.8] }
+              parameters:
+                groupCount: 1
+              callbackUrl: "https://learning-platform.example.com/hooks/analyze-result"
+
+          customAnalysis:
+            summary: Service-defined analysis type
+            value:
+              analysisType: "other:engagement_clusters"
+              features:
+                - { featureId: "logins-per-week", minimum: 0 }
+                - { featureId: "minutes-per-week", minimum: 0 }
+              learners:
+                - { userId: "learner-a", values: [1, 20] }
+                - { userId: "learner-b", values: [5, 240] }
+              parameters:
+                maxClusters: 3
+  responses:
+    "200":
+      description: Successfully completed the analysis.
+      headers:
+        X-Request-Id:
+          description: Request id for tracing this request across services.
+          schema:
+            type: string
+        X-Api-Version:
+          description: The API version that was used to serve this response.
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: "./schemas/AnalyzeResponse.yml"
+          examples:
+            groupingResult:
+              summary: Result of the fixed-count grouping request
+              value:
+                analysisType: "grouping"
+                generatedAt: "2026-08-17T10:00:02Z"
+                asOf: "2026-08-17T10:00:00Z"
+                result:
+                  groups:
+                    - groupId: "group-1"
+                      index: 1
+                      size: 3
+                      profile: { worksheet-01: 0.133, worksheet-02: 0.067, worksheet-03: 0.0, worksheet-04: 0.0 }
+                    - groupId: "group-2"
+                      index: 2
+                      size: 3
+                      profile: { worksheet-01: 0.933, worksheet-02: 0.833, worksheet-03: 0.633, worksheet-04: 0.3 }
+                  assignments:
+                    - { userId: "learner-a", groupId: "group-1", distance: 0.149 }
+                    - { userId: "learner-b", groupId: "group-1", distance: 0.075 }
+                    - { userId: "learner-c", groupId: "group-1", distance: 0.213 }
+                    - { userId: "learner-d", groupId: "group-2", distance: 0.523 }
+                    - { userId: "learner-e", groupId: "group-2", distance: 0.115 }
+                    - { userId: "learner-f", groupId: "group-2", distance: 0.440 }
+                metadata:
+                  algorithm: "capacity-constrained k-means"
+                  distanceMetric: "euclidean"
+                  converged: true
+                  iterations: 2
+    "202":
+      $ref: "./responses/202-Accepted.yml"
+    "400":
+      $ref: "./responses/400-BadRequest.yml"
+    "403":
+      $ref: "./responses/403-Forbidden.yml"
+    "406":
+      $ref: "./responses/406-VersionNotSupported.yml"
+    "422":
+      $ref: "./responses/422-UnprocessableAnalysis.yml"
+    "500":
+      $ref: "./responses/500-InternalError.yml"
+    "501":
+      $ref: "./responses/501-NotImplemented.yml"
