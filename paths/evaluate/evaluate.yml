@@ -365,7 +365,7 @@ post:
                     gradeConfig:
                       min: 0
                       max: 10
-                      value: 0
+                      value: 2.5
                   target:
                     format: "text:plain"
                     locator:
